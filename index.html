@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Sharda Agency - Premier Construction Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+  --primary-color: #000000;
+  --secondary-color: #1a1a1a;
+  --accent-color: #d4af37;
+  --accent-gold: #ffd700;
+  --success-color: #d4af37;
+  --text-dark: #ffffff;
+  --text-light: #cccccc;
+  --text-white: #ffffff;
+  --bg-light: #0a0a0a;
+  --bg-white: #1a1a1a;
+  --bg-dark: #000000;
+  --border-color: #333333;
+  --shadow-medium: 0 4px 20px rgba(212, 175, 55, 0.15);
+  --shadow-heavy: 0 10px 40px rgba(212, 175, 55, 0.25);
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --container-width: 1200px;
+  --section-padding: 5rem 0;
+}
+
+/* Global overflow fixes */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Fix mobile menu open state */
+body.body-lock {
+  overflow-x: hidden !important;
+  overscroll-behavior-x: contain;
+}
+
+/* Ensure main containers don’t overflow */
+.container, .nav-menu, header, section, footer {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Prevent video/iframe overflow */
+iframe, embed, object, video {
+  max-width: 100%;
+  height: auto;
+}
+
+* {margin:0;padding:0;}
+html {scroll-behavior:smooth;}
+body {
+  font-family:'Inter',sans-serif; line-height:1.6;
+  color:var(--text-dark); background:var(--bg-dark);
+  font-size:16px;
+}
+.container {max-width:var(--container-width);margin:0 auto;padding:0 1.5rem;overflow-x:hidden;}
+.section {padding:var(--section-padding);}
+
+
+
+/* FIXED HEADER - NO BLACK BACKGROUND */
+.header {
+  position:relative;
+  overflow:hidden;
+  height:56vw; /* 16:9 aspect ratio */
+  max-height:600px;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  background: transparent;
+  margin-top: 80px; /* Add space between nav bar and banner */
+}
+.image-background {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+}
+
+.image-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+.image-background img {
+  width:100%;
+  height:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  object-fit:cover;
+  z-index:1;
+  pointer-events:none;
+  background: #f8fafc;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* ORIGINAL BLUE NAVIGATION - RESTORED */
+.nav {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  background:rgba(0,0,0,.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--accent-color);
+  transition:all 0.3s ease;
+}
+.nav-container {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1rem 1.5rem;
+  position:relative;
+}
+.logo {
+  font-size:1.75rem;
+  font-weight:800;
+  letter-spacing:-0.025em;
+  color:var(--text-white);
+  text-decoration:none;
+  z-index:1001;
+}
+
+/* Desktop Navigation */
+.nav-menu {
+  display:flex;
+  list-style:none;
+  gap:2rem;
+  align-items:center;
+  margin:0;
+  padding:0;
+}
+.nav-menu li {
+  margin:0;
+  padding:0;
+}
+.nav-link {
+  color:var(--text-white);
+  text-decoration:none;
+  font-weight:500;
+  padding:.5rem 0;
+  position:relative;
+  transition:color .3s;
+  display:block;
+}
+.nav-link:hover {
+  color:var(--accent-color);
+}
+
+/* ===== ENHANCED HAMBURGER MENU ANIMATION ===== */
+.mobile-menu-toggle {
+  display:none;
+  background:none;
+  border:none;
+  color:var(--text-white);
+  cursor:pointer;
+  z-index:1001;
+  position:relative;
+  width:40px;
+  height:40px;
+  justify-content:center;
+  align-items:center;
+  transition:all 0.3s ease;
+}
+
+.hamburger {
+  width: 25px;
+  height: 20px;
+  position: relative;
+  transform: rotate(0deg);
+  transition: .3s ease-in-out;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  background: var(--text-white);
+  border-radius: 9px;
+  opacity: 1;
+  left: 0;
+  transform: rotate(0deg);
+  transition: .25s ease-in-out;
+}
+
+.hamburger span:nth-child(1) {
+  top: 0px;
+}
+
+.hamburger span:nth-child(2) {
+  top: 8px;
+}
+
+.hamburger span:nth-child(3) {
+  top: 16px;
+}
+
+.hamburger.open span:nth-child(1) {
+  top: 8px;
+  transform: rotate(135deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  left: -60px;
+}
+
+.hamburger.open span:nth-child(3) {
+  top: 8px;
+  transform: rotate(-135deg);
+}
+
+/* Hide mobile close button on desktop */
+.mobile-close {
+  display:none;
+}
+
+.hero {
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:3rem 0;
+  position:relative;
+  z-index:5;
+  color:var(--text-white);
+}
+.hero-content {
+  max-width:600px;
+  margin:0 auto;
+}
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  color: #f8f8f8;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Animated Hero Title */
+.hero h1 {
+  font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:300;
+  margin-bottom:0;
+  line-height:1.1;
+  letter-spacing:0.1em;
+  text-shadow:2px 2px 8px rgba(0,0,0,0.8);
+  color:#ffffff;
+  text-transform:uppercase;
+  animation: slideInFade 2s ease-out;
+}
+
+@keyframes slideInFade {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+    letter-spacing: 0.5em;
+  }
+  60% {
+    opacity: 0.8;
+    transform: translateY(-10px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ===== MOBILE HERO OVERLAY - REMOVED BLACK BACKGROUND ===== */
+.mobile-hero-overlay {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  transform: translateY(-50%);
+  text-align: center;
+  padding: 0 1rem;
+}
+
+  /* Mobile hero content adjustments */
+  .hero-content {
+    max-width: 90%;
+  }
+  
+  .hero-subtitle {
+    font-size: clamp(1.2rem, 5vw, 1.5rem);
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero-cta {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .hero-cta .btn {
+    width: 100%;
+    max-width: 250px;
+    justify-content: center;
+  }
+
+
+
+.hero-subtitle {display:none;}
+.hero-cta {display:none;}
+
+/* CONTINUOUS SHINE ANIMATION FOR BUTTONS */
+@keyframes continuousShine {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* ===== CLICK RIPPLE EFFECT ===== */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.ripple:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* ENHANCED BUTTONS WITH CONTINUOUS SHINE EFFECT */
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:.6em;
+  padding:.75em 1.4em;
+  font-size:1em;
+  font-weight:600;
+  text-decoration:none;
+  border:none;
+  border-radius:var(--radius-md);
+  cursor:pointer;
+  transition:all .3s ease;
+  box-shadow:var(--shadow-medium);
+  white-space:nowrap;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Continuous shine effect for all buttons */
+.btn::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: continuousShine 3s ease-in-out infinite;
+  z-index:1;
+}
+.btn span {
+  position:relative;
+  z-index:2;
+}
+
+.btn-primary {
+  background:linear-gradient(135deg, var(--accent-color), var(--accent-gold));
+  color:var(--text-dark);
+}
+.btn-primary:hover {
+  background:linear-gradient(135deg, var(--accent-gold), var(--accent-color));
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 8px 25px rgba(212, 175, 55, 0.4);
+}
+.btn-success {
+  background:linear-gradient(135deg, var(--accent-color), var(--accent-gold));
+  color:var(--text-dark);
+}
+.btn-success:hover {
+  background:linear-gradient(135deg, var(--accent-gold), var(--accent-color));
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 8px 25px rgba(212, 175, 55, 0.4);
+}
+.btn-accent {
+  background:linear-gradient(135deg, var(--accent-color), var(--accent-gold));
+  color:var(--text-dark);
+}
+.btn-accent:hover {
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 8px 25px rgba(212, 175, 55, 0.4);
+}
+.btn-secondary {
+  background:transparent;
+  color:var(--accent-color);
+  border:2px solid var(--accent-color);
+  box-shadow:none;
+}
+.btn-secondary:hover {
+  background:var(--accent-color);
+  color:var(--text-dark);
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 8px 25px rgba(212, 175, 55, 0.4);
+}
+.btn-whatsapp {
+  background:linear-gradient(135deg, var(--accent-color), var(--accent-gold));
+  color:var(--text-dark);
+}
+.btn-whatsapp:hover {
+  background:linear-gradient(135deg, var(--accent-gold), var(--accent-color));
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+/* REDUCED GAP - Projects section closer to video */
+.projects {
+  background:var(--bg-dark);
+  margin-top:40px;
+  padding-top:3rem;
+}
+.projects-grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;
+}
+
+/* ===== ENHANCED PROJECT CARDS WITH ANIMATIONS ===== */
+.project-card {
+  background:var(--bg-white);border-radius:var(--radius-lg);
+  overflow:hidden;box-shadow:var(--shadow-medium);
+  border:1px solid var(--accent-color);
+  display:flex;flex-direction:column;
+  transition:all .4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: translateY(0);
+}
+.project-card:hover {
+  transform:translateY(-12px) scale(1.02);
+  box-shadow:var(--shadow-heavy);
+  border-color: var(--accent-gold);
+}
+
+.project-location {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.location-icon {
+  font-size: 1rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tag {
+  background: var(--accent-color);
+  color: var(--text-dark);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.project-price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.price-label {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.price-amount {
+  color: #27ae60;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.project-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.project-actions .btn {
+  transition: all 0.3s ease;
+}
+
+.project-actions .view-details-btn:hover {
+  background: var(--accent-color) !important;
+  color: var(--text-dark) !important;
+  transform: translateY(-2px);
+}
+
+.project-actions .btn-accent:hover {
+  background: #e6c200 !important;
+  transform: translateY(-2px);
+}
+
+  .project-actions .whatsapp-btn:hover {
+    background: #128c7e !important;
+    transform: translateY(-2px);
+  }
+
+  /* Modal Image Slider Styles */
+  .modal-slider-container {
+    transition: transform 0.5s ease-in-out;
+    will-change: transform;
+    transform: translateX(0%);
+  }
+
+  .modal-slide {
+    transition: opacity 0.3s ease-in-out;
+    display: none;
+  }
+  
+  .modal-slide:first-child {
+    display: flex;
+  }
+
+  /* Mobile responsive modal adjustments */
+  @media (max-width: 768px) {
+    .modal-slider-container {
+      height: 350px !important;
+      max-height: 350px !important;
+    }
+    
+    .modal-slide {
+      padding: 15px !important;
+    }
+    
+    .modal-slide img,
+    .modal-slide iframe {
+      max-width: 95% !important;
+      max-height: 95% !important;
+    }
+  }
+
+  .modal-slider-arrow {
+    transition: all 0.3s ease;
+    z-index: 15;
+  }
+
+  .modal-slider-arrow:hover {
+    background: rgba(0,0,0,0.9) !important;
+    transform: translateY(-50%) scale(1.1) !important;
+  }
+
+  .modal-slider-dot {
+    transition: all 0.3s ease;
+    z-index: 15;
+  }
+
+  .modal-slider-dot:hover {
+    background: var(--accent-color) !important;
+    transform: scale(1.2);
+  }
+
+  .modal-slider-dot.active {
+    background: var(--accent-color) !important;
+  }
+
+/* ===== ENHANCED PROJECT IMAGE SLIDER ===== */
+.project-image,
+.project-slider {
+  height: 280px;
+  min-height: 280px;
+  max-height: 280px;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .project-image,
+  .project-slider {
+    height: 220px;
+    min-height: 220px;
+    max-height: 220px;
+  }
+}
+
+/* Vertically center slider arrows for all cards */
+.slider-arrow {
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+.project-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.project-slider-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+  will-change: transform;
+}
+
+.project-slide {
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.project-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-slide iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: var(--radius-lg);
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.slider-arrow.prev {
+  left: 10px;
+}
+
+.slider-arrow.next {
+  right: 10px;
+}
+
+.slider-arrow:hover {
+  background: rgba(0,0,0,0.7);
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slider-nav {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 15;
+}
+
+.slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+  background: #fff;
+  transform: scale(1.2);
+}
+
+/* Slider Loading indicator */
+.slider-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+/* Image loading states */
+.project-slide img {
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.project-slide img.loaded {
+  opacity: 1;
+}
+
+/* Fallback for failed images */
+.project-slide img.error {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+.project-content {
+  padding:1.5rem;
+  display:flex;flex-direction:column;flex:1;
+}
+.project-title {font-size:1.25rem;font-weight:600;margin-bottom:.5rem;color:var(--accent-color);}
+.project-description {
+  color:var(--text-dark);margin-bottom:1.5rem;font-size:.875rem;
+  flex:1;
+}
+.project-actions {
+  display:flex;gap:.75rem;
+  margin-top:auto;
+}
+.btn-sm {padding:0.5em 1em;font-size:.95em;border-radius:8px;}
+
+.about {background:var(--bg-dark);}
+.about-grid {display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.about-content h2 {font-size:2.5rem;font-weight:700;margin-bottom:1.5rem;color:var(--accent-color);}
+.about-content p {font-size:1.125rem;margin-bottom:1.5rem;color:var(--text-dark);}
+.about-stats {display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:2rem;}
+
+/* ===== ENHANCED STAT CARDS WITH ANIMATIONS ===== */
+.stat-item {
+  text-align:center;padding:1.5rem;background:var(--bg-white);
+  border-radius:var(--radius-md);box-shadow:var(--shadow-medium);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border: 2px solid var(--accent-color);
+}
+.stat-item:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: var(--shadow-heavy);
+  border-color: var(--accent-gold);
+}
+.stat-number {
+  font-size:2.5rem;font-weight:800;color:var(--accent-gold);
+  transition: all 0.3s ease;
+}
+.stat-item:hover .stat-number {
+  transform: scale(1.1);
+  color: var(--accent-color);
+}
+.stat-label {font-size:.875rem;font-weight:600;color:var(--text-dark);text-transform:uppercase;letter-spacing:.05em;}
+.about-image {position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-heavy);}
+.about-image img {
+  width:100%;height:400px;object-fit:cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.about-image:hover img {
+  transform: scale(1.05);
+}
+
+.why-choose {background:var(--bg-dark);}
+.section-header {text-align:center;margin-bottom:4rem;}
+.section-title {font-size:2.5rem;font-weight:700;margin-bottom:1rem;color:var(--accent-color);}
+.section-subtitle {font-size:1.125rem;color:var(--text-dark);max-width:600px;margin:0 auto;}
+.features-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;}
+
+/* ===== ENHANCED FEATURE CARDS ===== */
+.feature-card {
+  background:var(--bg-white);padding:2rem;border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-medium);border:1px solid var(--accent-color);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: translateY(0);
+}
+.feature-card:hover {
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:var(--shadow-heavy);
+  border-color: var(--accent-gold);
+}
+.feature-icon {
+  width:60px;
+  height:60px;
+  background:linear-gradient(135deg,var(--accent-color),var(--accent-gold));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.5rem;font-size:1.5rem;color:var(--text-dark);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.feature-card:hover .feature-icon {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4);
+}
+.feature-card h3 {font-size:1.25rem;font-weight:600;margin-bottom:1rem;color:var(--accent-color);}
+.feature-card p {color:var(--text-dark);}
+
+/* MOBILE RESPONSIVE - FIXED NAVIGATION */
+@media (max-width:768px){
+  .header {
+    height:60vh;
+    min-height:300px;
+    position: relative;
+  }
+  .image-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: #f8fafc;
+  }
+  .image-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    max-width: 100%;
+    max-height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .hero {
+    padding: 2rem 1rem;
+  }
+
+  /* Show hero content on mobile (same as desktop) */
+  .hero {
+    display: flex;
+  }
+  .mobile-hero-overlay {
+    display: none;
+  }
+
+  .projects {
+    margin-top:20px;
+    padding-top:2rem;
+  }
+
+  /* Show mobile toggle */
+  .mobile-menu-toggle {
+    display:flex !important;
+  }
+
+  /* Hide desktop menu */
+  .nav-menu {
+    display:none;
+  }
+
+  /* Show mobile close button only in mobile menu */
+  .nav-menu.mobile-active .mobile-close {
+    display:block;
+    position:absolute;
+    top:0.3rem;
+    right:0.8rem;
+    background:none;
+    border:none;
+    font-size:1.3rem;
+    color:var(--text-white);
+    cursor:pointer;
+    padding:0.3rem;
+    z-index:10000;
+  }
+
+  /* Mobile menu styles - full fix for right overflow */
+  .nav-menu.mobile-active {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    z-index: 9999;
+    padding: 1rem;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    animation: slideInMobile 0.3s ease-out;
+    margin: 0;
+  }
+
+  @keyframes slideInMobile {
+    from {
+      opacity:0;
+      transform:translateY(-20px);
+    }
+    to {
+      opacity:1;
+      transform:translateY(0);
+    }
+  }
+
+  .nav-menu.mobile-active li {
+    width:100%;
+    text-align:center;
+    opacity:0;
+    transform:translateY(30px);
+    animation:slideInMenu 0.5s ease forwards;
+  }
+
+  .nav-menu.mobile-active li:nth-child(2) { animation-delay:0.1s; }
+  .nav-menu.mobile-active li:nth-child(3) { animation-delay:0.2s; }
+  .nav-menu.mobile-active li:nth-child(4) { animation-delay:0.3s; }
+  .nav-menu.mobile-active li:nth-child(5) { animation-delay:0.4s; }
+  .nav-menu.mobile-active li:nth-child(6) { animation-delay:0.5s; }
+  .nav-menu.mobile-active li:nth-child(7) { animation-delay:0.6s; }
+
+  @keyframes slideInMenu {
+    to {
+      opacity:1;
+      transform:translateY(0);
+    }
+  }
+
+  /* ENHANCED MOBILE NAV LINKS WITH CONTINUOUS SHINE */
+  .nav-menu.mobile-active .nav-link {
+    font-size:1.1rem;
+    font-weight:600;
+    padding:0.6rem 1.2rem;
+    color:var(--text-white);
+    border-radius:var(--radius-md);
+    transition:all 0.3s ease;
+    width:100%;
+    text-align:center;
+    display:block;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .nav-menu.mobile-active .nav-link::before {
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: continuousShine 3.5s ease-in-out infinite;
+    z-index:1;
+  }
+
+  .nav-menu.mobile-active .nav-link:hover {
+    background:rgba(255,255,255,0.1);
+    color:var(--accent-color);
+    transform:scale(1.05);
+  }
+
+  /* Body lock when mobile menu is open */
+  body.body-lock {
+    overflow-x: hidden !important;
+    height:100vh;
+    overscroll-behavior-x: contain;
+  }
+
+  /* Rest of mobile styles */
+  .quotation-form-container{
+    grid-template-columns:1fr;
+    gap:2rem;
+  }
+  .quotation-form{
+    padding:1.5rem;
+    max-width:100%;
+    overflow:hidden;
+  }
+  .form-input, .form-select, .form-textarea, .range-slider{
+    max-width:100%;
+    box-sizing:border-box;
+  }
+
+  .about-grid{grid-template-columns:1fr;gap:2rem;}
+  .about-stats{grid-template-columns:1fr;}
+  .features-grid,.projects-grid{grid-template-columns:1fr;}
+  .contact-actions{flex-direction:column;align-items:center;}
+  .section-title{font-size:2rem;}
+  .section{padding:3rem 0;}
+
+  /* Disable some hover effects on mobile */
+  .project-card:hover {
+    transform: none;
+  }
+  .feature-card:hover {
+    transform: none;
+  }
+  .stat-item:hover {
+    transform: none;
+  }
+
+  /* Mobile slider adjustments */
+  .project-image {
+    height: 220px;
+  }
+
+  .slider-arrow {
+    opacity: 1;
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+
+  .slider-nav {
+    bottom: 10px;
+  }
+
+  .slider-dot {
+    width: 8px;
+    height: 8px;
+  }
+}
+@media (max-width: 480px){
+  .container{padding:0 1rem;}
+  .feature-card{padding:1.5rem;}
+  .btn{padding:.75rem 1.5rem;font-size:0.9rem;}
+  .header {height:35vh;min-height:180px;}
+  .quotation-form{padding:1rem;}
+  .nav-container{padding:0.6rem 1rem;}
+  .logo{font-size:1.5rem;}
+  .nav-menu.mobile-active{padding:1.5rem 0.8rem 1rem 0.8rem;}
+  .nav-menu.mobile-active .nav-link {font-size:1rem;}
+  .projects {margin-top:15px;padding-top:1.5rem;}
+
+  .mobile-hero-overlay h1 {
+    font-size: clamp(1.5rem, 6vw, 1.8rem);
+  }
+}
+/* ===== PROFESSIONAL quotation FORM CSS ===== */
+.quotation-form-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-top: 2rem;
+  max-width: 900px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.quotation-info {
+  padding-right: 2rem;
+}
+
+.quotation-info h3 {
+  color: var(--accent-color);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.quotation-info p {
+  color: var(--text-dark);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.quotation-benefits {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.quotation-benefits li {
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.quotation-benefits li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent-gold);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.form-container {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-medium);
+  padding: 2.5rem;
+  border: 1px solid var(--accent-color);
+  max-width: 500px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.quotation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--accent-color);
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  background: var(--bg-white);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-dark);
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  background: var(--bg-white);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-light);
+  opacity: 0.8;
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.range-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--accent-color) 0%, var(--accent-gold) 50%, var(--accent-color) 100%);
+  outline: none;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+  cursor: pointer;
+  margin: 1rem 0 0.5rem 0;
+}
+
+.range-slider:hover {
+  opacity: 1;
+}
+
+.range-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.6);
+}
+
+.range-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.range-container {
+  margin-top: 0.5rem;
+}
+
+.range-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--text-dark);
+}
+
+.range-value {
+  font-weight: 700;
+  color: var(--accent-gold);
+  font-size: 1rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.quotation-form .btn-whatsapp {
+  margin-top: 1rem;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  justify-content: center;
+}
+
+/* ===== PROFESSIONAL CONTACT SECTION BUTTONS ===== */
+.contact-actions {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-medium);
+  position: relative;
+  overflow: hidden;
+  min-width: 200px;
+  justify-content: center;
+  color: #fff;
+}
+
+.contact-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: continuousShine 3s ease-in-out infinite;
+  z-index: 1;
+}
+
+.contact-btn span {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-btn.call {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-gold));
+}
+
+.contact-btn.call:hover {
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-color));
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+.contact-btn.whatsapp {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-gold));
+}
+
+.contact-btn.whatsapp:hover {
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-color));
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .quotation-form-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 95vw;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+  }
+  .form-container {
+    padding: 1.5rem 0.5rem;
+    max-width: 95vw;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+  .quotation-form input,
+  .quotation-form select,
+  .quotation-form textarea,
+  .quotation-form button {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 768px) {
+  .quotation-form-container {
+    grid-template-columns: 1fr !important; /* single column */
+    gap: 1.5rem !important;
+    padding: 0 1rem; /* add horizontal padding */
+    max-width: 100vw; /* ensure max width does not exceed viewport */
+    box-sizing: border-box;
+  }
+  
+  .form-container {
+    padding: 1.5rem 1rem !important; /* reduce padding for mobile */
+    max-width: 100%;
+  }
+  
+  /* Prevent inputs from overflowing */
+  .quotation-form input,
+  .quotation-form select,
+  .quotation-form textarea,
+  .quotation-form button {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+@media (min-width: 900px) {
+  .quotation-form-container {
+    grid-template-columns: 1.2fr 1fr;
+    margin-left: 2vw;
+    margin-right: auto;
+    max-width: 900px;
+  }
+}
+@media (max-width: 900px) {
+  .quotation-form-container {
+    max-width: 100vw;
+    padding: 0 1rem;
+  }
+  .form-container {
+    max-width: 100vw;
+    padding: 1.5rem 0.5rem;
+  }
+}
+/* Fix first project image cropping - Now Signature */
+.project-card:first-child .project-image {
+  height: 340px;
+}
+.project-card:first-child .project-slide img,
+.project-card:first-child .project-slide iframe {
+  object-fit: contain;
+  background: #f8fafc;
+}
+
+/* Ensure iframe videos in project cards are properly sized */
+.project-slide iframe {
+  border: none;
+  border-radius: 8px;
+}
+
+.footer {
+  background: var(--bg-dark);
+  color: var(--accent-color);
+  padding: 2rem 0 1rem 0;
+  text-align: center;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  border-top: 1px solid var(--accent-color);
+}
+.footer p {
+  margin: 0;
+  color: var(--accent-color);
+}
+/* quotation form animation */
+.animate-on-scroll.animate-in.quotation-form-new, .quotation-form-new.animate-in {
+  animation: popInForm 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+@keyframes popInForm {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+/* Contact section styling */
+.contact {
+  background: var(--bg-dark);
+}
+
+/* Center map in contact section */
+.map-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+}
+.map-container iframe {
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.10);
+  width: 100%;
+  max-width: 600px;
+  min-height: 320px;
+}
+</style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav-container">
+      <a href="#home" class="logo" aria-label="Sharda Agency Home">Sharda Agency</a>
+      <ul class="nav-menu" id="navMenu">
+        <li>
+          <button class="mobile-close" id="mobileClose" aria-label="Close menu">×</button>
+        </li>
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#why-choose" class="nav-link">Why Us</a></li>
+        <li><a href="#quotation" class="nav-link">Quotation</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <button class="mobile-menu-toggle" id="mobileToggle" aria-label="Toggle mobile menu">
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</nav>
+
+  <!-- Header with SHARDA AGENCY Logo Background -->
+<header class="header" id="home">
+  <div class="image-background">
+    <img src="hero.jpeg" alt="SHARDA AGENCY - Vision Into Reality" style="width: 100%; height: 100%; object-fit: cover; max-width: 100%; max-height: 100%;">
+  </div>
+  <div class="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">VISION INTO REALITY</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary ripple">View Our Projects</a>
+        <a href="#contact" class="btn btn-secondary ripple">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-hero-overlay">
+    <h1>SHARDA AGENCY</h1>
+    <p>VISION INTO REALITY</p>
+  </div>
+</header>
+
+  <main>
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section projects">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Our Featured Projects</h2>
+        </div>
+        <div class="projects-grid">
+          <!-- Signature Project Card - MOVED TO FIRST POSITION -->
+                     <article class="project-card ripple">
+            <div class="project-image">
+              <div class="project-slider" data-slider="3" data-no-autoplay="true">
+                <div class="project-slider-container">
+                  <div class="project-slide">
+                    <iframe
+                      src="https://www.youtube.com/embed/8fLk4BO939o?autoplay=1&mute=1&controls=0&loop=1&playlist=8fLk4BO939o&modestbranding=1&showinfo=0&rel=0"
+                      frameborder="0"
+                      allow="autoplay; encrypted-media"
+                      allowfullscreen
+                      title="Signature Project Video 1"
+                      style="width: 100%; height: 100%; object-fit: cover;">
+                    </iframe>
+                  </div>
+                  <div class="project-slide">
+                    <iframe
+                      src="https://www.youtube.com/embed/RBheprSHH5w?autoplay=1&mute=1&controls=0&loop=1&playlist=RBheprSHH5w&modestbranding=1&showinfo=0&rel=0"
+                      frameborder="0"
+                      allow="autoplay; encrypted-media"
+                      allowfullscreen
+                      title="Signature Project Video 2"
+                      style="width: 100%; height: 100%; object-fit: cover;">
+                    </iframe>
+                  </div>
+                  <div class="project-slide">
+                    <img src="1-signature-2.jpeg" alt="Signature - Exterior facade" loading="lazy">
+                  </div>
+                </div>
+                <button class="slider-arrow prev" aria-label="Previous image">‹</button>
+                <button class="slider-arrow next" aria-label="Next image">›</button>
+                <div class="slider-nav">
+                  <span class="slider-dot active" data-slide="0"></span>
+                  <span class="slider-dot" data-slide="1"></span>
+                  <span class="slider-dot" data-slide="2"></span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Signature <span style="color: #27ae60; font-size: 0.8em; font-weight: 400;">- ready to move in</span></h3>
+              <div class="project-location">
+                <span class="location-icon">📍</span>
+                <span>Highway Touch, Dabha Ring Road, Nagpur, Maharashtra</span>
+              </div>
+              <p class="project-description">NIT/NMRDA sanctioned layout with RL - A premium project offering excellent investment opportunities with all basic amenities and modern facilities. Highway Touch Residential/Commercial project with modern design and premium finishes.</p>
+              <div class="project-tags">
+                <span class="tag">NIT/NMRDA Sanctioned</span>
+                <span class="tag">RERA Approved</span>
+                <span class="tag">Investment Location</span>
+              </div>
+              <div class="project-price">
+                <span class="price-label">Price:</span>
+                <span class="price-amount">90 Lakhs</span>
+              </div>
+              <div class="project-actions">
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                  <button class="btn btn-primary btn-sm ripple view-details-btn" data-project="1-signature" style="flex: 1; border: 2px solid #ffd700; background: white; color: #ffd700;">👁️ <span>View Details</span></button>
+                  <a href="tel:8788942574" class="btn btn-accent btn-sm ripple" style="flex: 1; background: #ffd700; color: black;">📞 <span>Call</span></a>
+                </div>
+                <a href="https://wa.me/918788942574" class="btn btn-success btn-sm ripple whatsapp-btn" target="_blank" rel="noopener" style="width: 100%; background: #25d366; color: white; text-align: center; display: flex; align-items: center; justify-content: center;">💬 <span>WhatsApp for Details</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Rajat Sai Project Card -->
+                     <article class="project-card ripple">
+            <div class="project-image">
+              <div class="project-slider" data-slider="4">
+                <div class="project-slider-container">
+                  <div class="project-slide">
+                    <img src="rajat-sai1.jpeg" alt="Rajat Sai - Exterior view" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajat-sai2.jpeg" alt="Rajat Sai - Interior view" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajat-sai3.jpeg" alt="Rajat Sai - Amenities" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajat-sai4.jpeg" alt="Rajat Sai - Terrace view" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajat-sai5.jpeg" alt="Rajat Sai - Parking area" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajat-sai6.jpeg" alt="Rajat Sai - Common area" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajat-sai7.jpeg" alt="Rajat Sai - Solar powered area" loading="lazy">
+                  </div>
+                </div>
+                <button class="slider-arrow prev" aria-label="Previous image">‹</button>
+                <button class="slider-arrow next" aria-label="Next image">›</button>
+                <div class="slider-nav">
+                  <span class="slider-dot active" data-slide="0"></span>
+                  <span class="slider-dot" data-slide="1"></span>
+                  <span class="slider-dot" data-slide="2"></span>
+                  <span class="slider-dot" data-slide="3"></span>
+                  <span class="slider-dot" data-slide="4"></span>
+                  <span class="slider-dot" data-slide="5"></span>
+                  <span class="slider-dot" data-slide="6"></span>
+                </div>
+              </div>
+            </div>
+                                         <div class="project-content">
+                 <h3 class="project-title">Rajat Sai</h3>
+                 <div class="project-location">
+                   <span class="location-icon">📍</span>
+                   <span>Dabha Rd, Vayusena Nagar, Nagpur, Maharashtra</span>
+                 </div>
+                 <p class="project-description">NIT/NMRDA sanctioned layout with RL - A premium project offering excellent investment opportunities with all basic amenities and modern facilities. 2/4/5 BHK luxurious dual terrace flats with covered area of 900-2000 sq. ft.</p>
+                 <div class="project-tags">
+                   <span class="tag">NIT/NMRDA Sanctioned</span>
+                   <span class="tag">RERA Approved</span>
+                   <span class="tag">Investment Location</span>
+                 </div>
+                 <div class="project-price">
+                   <span class="price-label">Price:</span>
+                   <span class="price-amount">38 Lakhs</span>
+                 </div>
+                 <div class="project-actions">
+                   <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                     <button class="btn btn-primary btn-sm ripple view-details-btn" data-project="rajat-sai" style="flex: 1; border: 2px solid #ffd700; background: white; color: #ffd700;">👁️ <span>View Details</span></button>
+                     <a href="tel:8788942574" class="btn btn-accent btn-sm ripple" style="flex: 1; background: #ffd700; color: black;">📞 <span>Call</span></a>
+                   </div>
+                   <a href="https://wa.me/918788942574" class="btn btn-success btn-sm ripple whatsapp-btn" target="_blank" rel="noopener" style="width: 100%; background: #25d366; color: white; text-align: center; display: flex; align-items: center; justify-content: center;">💬 <span>WhatsApp for Details</span></a>
+                 </div>
+               </div>
+          </article>
+
+          <!-- Rajat Elite Project Card -->
+                     <article class="project-card ripple">
+            <div class="project-image">
+              <div class="project-slider" data-slider="7">
+                <div class="project-slider-container">
+                  <div class="project-slide">
+                    <img src="rajatelite1.jpeg" alt="Rajat Elite - Exterior view 1" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajatelite2.jpeg" alt="Rajat Elite - Exterior view 2" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajatelite3.jpeg" alt="Rajat Elite - Interior view" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajatelite4.jpeg" alt="Rajat Elite - Amenities" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajatelite5.jpeg" alt="Rajat Elite - Living Room" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajatelite6.jpeg" alt="Rajat Elite - Bedroom" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="rajatelite7.jpeg" alt="Rajat Elite - Balcony" loading="lazy">
+                  </div>
+                </div>
+                <button class="slider-arrow prev" aria-label="Previous image">‹</button>
+                <button class="slider-arrow next" aria-label="Next image">›</button>
+                <div class="slider-nav">
+                  <span class="slider-dot active" data-slide="0"></span>
+                  <span class="slider-dot" data-slide="1"></span>
+                  <span class="slider-dot" data-slide="2"></span>
+                  <span class="slider-dot" data-slide="3"></span>
+                  <span class="slider-dot" data-slide="4"></span>
+                  <span class="slider-dot" data-slide="5"></span>
+                  <span class="slider-dot" data-slide="6"></span>
+                </div>
+              </div>
+            </div>
+                           <div class="project-content">
+                 <h3 class="project-title">Rajat Elite</h3>
+                 <div class="project-location">
+                   <span class="location-icon">📍</span>
+                   <span>Prime Location, Nagpur, Maharashtra</span>
+                 </div>
+                 <p class="project-description">NIT/NMRDA sanctioned layout with RL - A premium project offering excellent investment opportunities with all basic amenities and modern facilities. 3 BHK Independent Luxury Apartments designed for comfort, style, and modern living.</p>
+                 <div class="project-tags">
+                   <span class="tag">NIT/NMRDA Sanctioned</span>
+                   <span class="tag">RERA Approved</span>
+                   <span class="tag">Investment Location</span>
+                 </div>
+                 <div class="project-price">
+                   <span class="price-label">Price:</span>
+                   <span class="price-amount">64 Lakhs</span>
+                 </div>
+                 <div class="project-actions">
+                   <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                     <button class="btn btn-primary btn-sm ripple view-details-btn" data-project="rajat-elite" style="flex: 1; border: 2px solid #ffd700; background: white; color: #ffd700;">👁️ <span>View Details</span></button>
+                     <a href="tel:8788942574" class="btn btn-accent btn-sm ripple" style="flex: 1; background: #ffd700; color: black;">📞 <span>Call</span></a>
+                   </div>
+                   <a href="https://wa.me/918788942574" class="btn btn-success btn-sm ripple whatsapp-btn" target="_blank" rel="noopener" style="width: 100%; background: #25d366; color: white; text-align: center; display: flex; align-items: center; justify-content: center;">💬 <span>WhatsApp for Details</span></a>
+                 </div>
+               </div>
+          </article>
+
+
+                     <article class="project-card ripple">
+            <div class="project-image">
+              <div class="project-slider" data-slider="3">
+                <div class="project-slider-container">
+                  <div class="project-slide">
+                    <img src="image12.png" alt="Premium Apartments - Exterior view" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="Picture3.jpg" alt="Premium Apartments - Exterior view" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="Picture4.png" alt="Premium Apartments - Exterior view" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="Picture7.png" alt="Premium Apartments - Exterior view" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="Picture8.png" alt="Premium Apartments - Exterior view" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="Picture9.png" alt="Premium Apartments - Exterior view" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="Picture10.png" alt="Premium Apartments - Exterior view" loading="lazy">
+                  </div>
+                  <div class="project-slide">
+                    <img src="Picture11.jpg" alt="Premium Apartments - Exterior view" loading="lazy">
+                  </div>
+                </div>
+                <button class="slider-arrow prev" aria-label="Previous image">‹</button>
+                <button class="slider-arrow next" aria-label="Next image">›</button>
+                <div class="slider-nav">
+                  <div class="slider-dot active" data-slide="0"></div>
+                  <div class="slider-dot" data-slide="1"></div>
+                  <div class="slider-dot" data-slide="2"></div>
+                  <div class="slider-dot" data-slide="3"></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Our Past Projects Portfolio</h3>
+              <p class="project-description">Here are some of the amazing projects we’ve worked on.</p>
+              <div class="project-actions">
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                  <button class="btn btn-primary btn-sm ripple view-details-btn" data-project="past-projects" style="flex: 1; border: 2px solid #ffd700; background: white; color: #ffd700;">👁️ <span>View Portfolio</span></button>
+                  <a href="tel:8788942574" class="btn btn-accent btn-sm ripple" style="flex: 1; background: #ffd700; color: black;">📞 <span>Call</span></a>
+                </div>
+                <a href="https://wa.me/918788942574" class="btn btn-success btn-sm ripple whatsapp-btn" target="_blank" rel="noopener" style="width: 100%; background: #25d366; color: white; text-align: center; display: flex; align-items: center; justify-content: center;">💬 <span>WhatsApp for Details</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content">
+            <h2>Building Excellence Since 2005</h2>
+            <p>At Sharda Agency, we've been transforming visions into reality for over a decade. Our commitment to quality craftsmanship, innovative design, and client satisfaction has made us one of India's most trusted construction partners.</p>
+            <div class="about-stats">
+                             <div class="stat-item">
+                 <span class="stat-number">12+</span>
+                 <span class="stat-label">Projects Completed</span>
+               </div>
+                             <div class="stat-item">
+                 <span class="stat-number">20+</span>
+                 <span class="stat-label">Years Experience</span>
+               </div>
+                             <div class="stat-item">
+                 <span class="stat-number">50+</span>
+                 <span class="stat-label">Expert Team</span>
+               </div>
+                             <div class="stat-item">
+                 <span class="stat-number">98%</span>
+                 <span class="stat-label">Client Satisfaction</span>
+               </div>
+            </div>
+          </div>
+          <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Construction team working on modern building project" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose" class="section why-choose">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Why Choose Sharda Agency?</h2>
+          <p class="section-subtitle">We combine traditional craftsmanship with modern technology to deliver exceptional results that exceed expectations.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🏗️</div>
+            <h3>Expert Craftsmanship</h3>
+            <p>Our skilled professionals bring years of experience and attention to detail to every project, ensuring superior quality and lasting results.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⏰</div>
+            <h3>On-Time Delivery</h3>
+            <p>We understand the importance of deadlines. Our efficient project management ensures timely completion without compromising quality.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Competitive Pricing</h3>
+            <p>Get the best value for your investment with our transparent pricing and cost-effective solutions tailored to your budget.</p>
+          </div>
+      </div>
+    </section>
+
+    <!-- WhatsApp quotation Section with Range Slider -->
+    <section id="quotation" class="section request-quotation">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Request a quotation via WhatsApp</h2>
+          <p class="section-subtitle">Fill out the form below and send your quotation request directly to our WhatsApp. We'll respond within 24 hours with a detailed proposal.</p>
+        </div>
+                 <form class="quotation-form" id="whatsappForm" style="max-width: 500px; margin: 0 auto;">
+          <div class="form-group">
+            <label for="name" class="form-label">Full Name *</label>
+            <input type="text" id="name" name="name" class="form-input" required placeholder="Enter your full name">
+          </div>
+          <div class="form-group">
+            <label for="phone" class="form-label">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" class="form-input" required placeholder="+91 XXXXX XXXXX">
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com">
+          </div>
+          <div class="form-group">
+            <label for="project-type" class="form-label">Type of Construction Project *</label>
+            <select id="project-type" name="project-type" class="form-select" required>
+              <option value="">Select Project Type</option>
+              <option value="residential">Residential Construction</option>
+              <option value="commercial">Commercial Building</option>
+              <option value="apartment-complex">Apartment Complex</option>
+              <option value="villa-complex">Villa Complex</option>
+              <option value="renovation">Renovation & Remodeling</option>
+              <option value="interior">Interior Design</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="budget" class="form-label">Project Budget Range *</label>
+            <input type="range" id="budget" name="budget" class="range-slider" min="5" max="500" value="50" step="5">
+            <div class="range-container">
+              <div class="range-display">
+                <span>₹5 Lakhs</span>
+                <span class="range-value" id="budgetValue">₹50 Lakhs</span>
+                <span>₹5+ Crores</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message" class="form-label">Project Details *</label>
+            <textarea id="message" name="message" class="form-input" required placeholder="Describe your project requirements" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn-success ripple" style="width: 100%; margin-top: 1.5rem; background: #25d366; color: white; text-align: center; display: flex; align-items: center; justify-content: center;">
+            💬 <span>Send quotation</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Contact Section -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <div class="contact-content">
+                 <div class="contact-header" style="text-align: center;">
+          <h2 style="color: var(--accent-color);">Ready to Start Your Project?</h2>
+          <p style="color: var(--text-dark);">Get in touch with our experts today for a free consultation and quotation.</p>
+        </div>
+                 <div class="contact-actions">
+          <a href="tel:8788942574" class="btn btn-primary btn-sm ripple" aria-label="Call Sharda Agency">📞 <span>Call Now</span></a>
+          <a href="https://wa.me/918788942574" class="btn btn-success btn-sm ripple" target="_blank" rel="noopener" aria-label="WhatsApp Sharda Agency">💬 <span>WhatsApp</span></a>
+          <a href="https://www.facebook.com/share/16gHSf6S3v/" class="btn btn-accent btn-sm ripple" target="_blank" rel="noopener" aria-label="Facebook Sharda Agency">
+    <svg width="20" height="20" fill="currentColor" style="vertical-align:middle;margin-right:0.5em;" aria-hidden="true" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.595 0 0 .592 0 1.326v21.348C0 23.408.595 24 1.325 24h11.495v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.406 24 24 23.408 24 22.674V1.326C24 .592 23.406 0 22.675 0"></path></svg>
+    <span>Facebook</span>
+  </a>
+  <a href="https://www.instagram.com/shardaagenciesbuilderanddev?igsh=eXc5NjFhNWFwdjE3" class="btn btn-accent btn-sm ripple" target="_blank" rel="noopener" aria-label="Instagram Sharda Agency">
+    <svg width="20" height="20" fill="currentColor" style="vertical-align:middle;margin-right:0.5em;" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.242 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.242-1.308-3.608C2.013 15.668 2 15.077 2 12c0-5.923.013-6.332.072-7.613.059-1.281.313-2.393 1.293-3.373.98-.98 2.092-1.234 3.373-1.293C8.332.013 8.741 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+    <span>Instagram</span>
+  </a>
+        </div>
+                 <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.3378230651037!2d75.767288!3d26.893205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db3be11b6d5c9%3A0x2ac38bf9e4ede0ee!2sSharda%20Agency!5e0!3m2!1sen!2sin!4v1725264005000!5m2!1sen!2sin"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Sharda Agency Location Map"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Sharda Agency - Builders & Developers. All rights reserved. | Premier Construction Services in India</p>
+    </div>
+  </footer>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      
+      
+
+      // ===== ENHANCED HAMBURGER MENU =====
+      const mobileToggle = document.getElementById('mobileToggle');
+      const hamburger = document.getElementById('hamburger');
+      const mobileClose = document.getElementById('mobileClose');
+      const navMenu = document.getElementById('navMenu');
+
+      function openMobileMenu() {
+        navMenu.classList.add('mobile-active');
+        hamburger.classList.add('open');
+        document.body.classList.add('body-lock');
+      }
+
+      function closeMobileMenu() {
+        navMenu.classList.remove('mobile-active');
+        hamburger.classList.remove('open');
+        document.body.classList.remove('body-lock');
+      }
+
+      if (mobileToggle) {
+        mobileToggle.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (navMenu.classList.contains('mobile-active')) {
+            closeMobileMenu();
+          } else {
+            openMobileMenu();
+          }
+        });
+      }
+
+      if (mobileClose) {
+        mobileClose.addEventListener('click', function(e) {
+          e.stopPropagation();
+          closeMobileMenu();
+        });
+      }
+
+      // Prevent immediate close after opening
+      let justOpened = false;
+      if (mobileToggle) {
+        mobileToggle.addEventListener('click', function() {
+          justOpened = true;
+          setTimeout(() => { justOpened = false; }, 300);
+        });
+      }
+
+      // Close menu when clicking outside
+      document.addEventListener('click', function(e) {
+        if (
+          navMenu.classList.contains('mobile-active') &&
+          !navMenu.contains(e.target) &&
+          !mobileToggle.contains(e.target) &&
+          !justOpened
+        ) {
+          closeMobileMenu();
+        }
+      });
+
+      // Close menu on window resize
+      window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+          closeMobileMenu();
+        }
+      });
+
+      // Smooth navigation for all nav links
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (targetId && targetId.startsWith('#')) {
+            const targetSection = document.querySelector(targetId);
+            if (targetSection) {
+              e.preventDefault();
+              // Close menu first, then scroll after menu is hidden
+              if (window.innerWidth <= 768 && navMenu.classList.contains('mobile-active')) {
+                closeMobileMenu();
+                setTimeout(() => {
+                  targetSection.scrollIntoView({behavior: 'smooth', block: 'start'});
+                }, 350); // Match your menu close animation duration
+              } else {
+                targetSection.scrollIntoView({behavior: 'smooth', block: 'start'});
+              }
+            }
+          }
+        });
+      });
+
+      // Budget Range Slider
+      const budgetSlider = document.getElementById('budget');
+      const budgetValue = document.getElementById('budgetValue');
+      
+      if (budgetSlider && budgetValue) {
+        budgetSlider.addEventListener('input', function() {
+          const value = parseInt(this.value);
+          if (value >= 500) {
+            budgetValue.textContent = '₹5+ Crores';
+          } else {
+            budgetValue.textContent = `₹${value} Lakhs`;
+          }
+        });
+      }
+
+      // WhatsApp Form
+      const whatsappForm = document.getElementById('whatsappForm');
+      if (whatsappForm) {
+        whatsappForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const formData = new FormData(this);
+          const name = formData.get('name');
+          const phone = formData.get('phone');
+          const email = formData.get('email') || 'Not provided';
+          const projectType = formData.get('project-type');
+          const budgetValue = document.getElementById('budgetValue').textContent;
+          const message = formData.get('message');
+          
+          if (!name || !phone || !projectType || !message) {
+            alert('Please fill in all required fields.');
+            return;
+          }
+          
+          const whatsappMessage = `🏗️ *quotation REQUEST - SHARDA AGENCIES*\n\n👤 *Name:* ${name}\n📱 *Phone:* ${phone}\n📧 *Email:* ${email}\n🏠 *Project Type:* ${projectType}\n💰 *Budget Range:* ${budgetValue}\n\n📝 *Project Details:*\n${message}\n\n---\n*Sent from Sharda Agency Website*`;
+          const encodedMessage = encodeURIComponent(whatsappMessage);
+          const whatsappNumber = '918788942574';
+          window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+          alert('Redirecting to WhatsApp! Your quotation request will be sent.');
+          this.reset();
+          budgetValue.textContent = '₹50 Lakhs';
+        });
+      }
+
+      // Make closeMobileMenu globally available
+      window.closeMobileMenu = closeMobileMenu;
+
+      // ===== PROJECT IMAGE SLIDERS =====
+      class ProjectSlider {
+        constructor(sliderElement) {
+          this.slider = sliderElement;
+          this.container = sliderElement.querySelector('.project-slider-container');
+          this.slides = sliderElement.querySelectorAll('.project-slide');
+          this.dots = sliderElement.querySelectorAll('.slider-dot');
+          this.prevBtn = sliderElement.querySelector('.slider-arrow.prev');
+          this.nextBtn = sliderElement.querySelector('.slider-arrow.next');
+          this.currentSlide =  0;
+          this.totalSlides = this.slides.length;
+          this.autoPlayInterval = null;
+          this.autoPlayDelay =  4000; // 4 seconds
+         
+          this.noAutoPlay = sliderElement.hasAttribute('data-no-autoplay');
+          
+          this.init();
+        }
+        
+        init() {
+                   this.bindEvents();
+          this.handleImageLoading();
+          if (!this.noAutoPlay) {
+            this.startAutoPlay();
+          }
+          this.updateSlider();
+        }
+        
+               
+        
+        bindEvents() {
+          // Arrow navigation
+          if (this.prevBtn) {
+            this.prevBtn.addEventListener('click', () => this.prevSlide());
+          }
+          if (this.nextBtn) {
+            this.nextBtn.addEventListener('click', () => this.nextSlide());
+          }
+          
+          // Dot navigation
+          this.dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => this.goToSlide(index));
+          });
+          
+          // Pause auto-play on hover (only if autoplay is enabled)
+          if (!this.noAutoPlay) {
+            this.slider.addEventListener('mouseenter', () => this.pauseAutoPlay());
+            this.slider.addEventListener('mouseleave', () => this.startAutoPlay());
+          }
+          
+          // Touch/swipe support for mobile
+          let startX = 0;
+          let endX = 0;
+          
+          this.slider.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+          });
+          
+          this.slider.addEventListener('touchend', (e) => {
+            endX = e.changedTouches[0].clientX;
+            this.handleSwipe(startX, endX);
+          });
+        }
+        
+        handleSwipe(startX, endX) {
+          const swipeThreshold = 50;
+          const diff = startX - endX;
+          
+          if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+              this.nextSlide();
+            } else {
+              this.prevSlide();
+            }
+          }
+        }
+        
+        nextSlide() {
+          this.currentSlide = (this.currentSlide + 1) % this.totalSlides;
+          this.updateSlider();
+        }
+        
+        prevSlide() {
+          this.currentSlide = this.currentSlide === 0 ? this.totalSlides - 1 : this.currentSlide - 1;
+          this.updateSlider();
+        }
+        
+        goToSlide(index) {
+          this.currentSlide = index;
+          this.updateSlider();
+        }
+        
+        updateSlider() {
+          // Update container position
+          const translateX = -this.currentSlide * 100;
+          this.container.style.transform = `translateX(${translateX}%)`;
+          
+          // Update dots
+          this.dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === this.currentSlide);
+          });
+          
+          // Reset auto-play timer (only if autoplay is enabled)
+          if (!this.noAutoPlay) {
+            this.resetAutoPlay();
+          }
+        }
+        
+        startAutoPlay() {
+          if (this.noAutoPlay) return;
+          this.autoPlayInterval = setInterval(() => {
+            this.nextSlide();
+          }, this.autoPlayDelay);
+        }
+        
+        pauseAutoPlay() {
+          if (this.autoPlayInterval) {
+            clearInterval(this.autoPlayInterval);
+            this.autoPlayInterval = null;
+          }
+        }
+        
+        resetAutoPlay() {
+          if (this.noAutoPlay) return;
+          this.pauseAutoPlay();
+          this.startAutoPlay();
+        }
+        
+        handleImageLoading() {
+          this.slides.forEach(slide => {
+            const img = slide.querySelector('img');
+            if (img) {
+              if (img.complete) {
+                img.classList.add('loaded');
+              } else {
+                img.addEventListener('load', () => {
+                  img.classList.add('loaded');
+                });
+                img.addEventListener('error', () => {
+                  img.classList.add('error');
+                  console.warn('Failed to load image:', img.src);
+                });
+              }
+            }
+          });
+        }
+      }
+      
+      // Initialize all project sliders
+      const projectSliders = document.querySelectorAll('.project-slider');
+      projectSliders.forEach(slider => {
+        new ProjectSlider(slider);
+      });
+
+      // Prevent project card click when clicking on buttons or slider arrows
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.querySelectorAll('.btn, .slider-arrow').forEach(el => {
+          el.addEventListener('click', function(e) {
+            e.stopPropagation();
+          });
+        });
+      });
+    });
+  </script>
+
+<!-- Add this modal HTML just before </body> -->
+<!-- Project Details Modal -->
+<div id="projectDetailsModal" style="display:none;position:fixed;z-index:99999;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.9);justify-content:center;align-items:center;">
+  <div style="background:var(--bg-dark);border:2px solid var(--accent-color);border-radius:16px;padding:2rem;max-width:90vw;max-height:90vh;overflow-y:auto;position:relative;">
+    <button onclick="closeDetailsModal()" style="position:absolute;top:1rem;right:1rem;background:var(--accent-color);color:var(--text-dark);border:none;border-radius:50%;width:40px;height:40px;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">×</button>
+    <div id="projectDetailsContent"></div>
+  </div>
+</div>
+
+<div id="imageModal" style="display:none;position:fixed;z-index:99999;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.9);justify-content:center;align-items:center;">
+  <button id="closeModal" style="position:absolute;top:30px;right:40px;font-size:2rem;color:#fff;background:none;border:none;cursor:pointer;z-index:100001;">← Back</button>
+  <img id="modalImg" src="" alt="Full Image" style="max-width:90vw;max-height:80vh;border-radius:12px;box-shadow:0 4px 20px #0008;">
+</div>
+
+<script>
+  // Project Details Modal JavaScript
+  const projectDetails = {
+    'rajat-sai': {
+      title: 'Rajat Sai - Premium Residential Project',
+      details: `
+        <div class="project-image-gallery">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Project Gallery</h3>
+          <div class="modal-image-slider" style="position: relative; margin-bottom: 2rem;">
+            <div class="modal-slider-container" data-project="rajat-sai" style="display: flex; width: 100%; height: 500px; overflow: hidden; border-radius: 12px;">
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="rajat-sai1.jpeg" alt="Rajat Sai - Exterior view 1" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="rajat-sai2.jpeg" alt="Rajat Sai - Exterior view 2" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="rajat-sai3.jpeg" alt="Rajat Sai - Exterior view 3" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="rajat-sai4.jpeg" alt="Rajat Sai - Exterior view 4" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="rajat-sai5.jpeg" alt="Rajat Sai - Exterior view 5" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="rajat-sai6.jpeg" alt="Rajat Sai - Exterior view 6" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="rajat-sai7.jpeg" alt="Rajat Sai - Exterior view 7" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+            </div>
+            <button class="modal-slider-arrow prev" data-project="rajat-sai" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; z-index: 10;">‹</button>
+            <button class="modal-slider-arrow next" data-project="rajat-sai" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; z-index: 10;">›</button>
+            <div class="modal-slider-nav" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
+              <span class="modal-slider-dot active" data-slide="0" data-project="rajat-sai" style="width: 12px; height: 12px; background: var(--accent-color); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="1" data-project="rajat-sai" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="2" data-project="rajat-sai" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="3" data-project="rajat-sai" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="4" data-project="rajat-sai" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="5" data-project="rajat-sai" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="6" data-project="rajat-sai" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+            </div>
+          </div>
+        </div>
+        <div class="project-description">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Project Details</h3>
+          <p style="color: var(--text-dark); margin-bottom: 1rem;">2/4/5 BHK luxurious dual terrace flat "Rajat Sai" in the area of Dabha Rd, Vayusena Nagar, Nagpur, Maharashtra 440023.</p>
+          <p style="color: var(--text-dark); margin-bottom: 1rem;">Covered area: 900-2000 sq. ft., under construction, ventilated, centrally located. Multi terrace and car parking. Accessible to market and beside ring road. Solar powered common area.</p>
+          <div style="background: var(--bg-white); padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+            <h4 style="color: var(--accent-color); margin-bottom: 0.5rem;">Key Features:</h4>
+            <ul style="color: var(--text-dark); margin: 0; padding-left: 1.5rem;">
+              <li>NIT/NMRDA sanctioned layout</li>
+              <li>RERA Approved</li>
+              <li>Premium location with excellent connectivity</li>
+              <li>Modern amenities and facilities</li>
+              <li>Investment opportunity</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-price-section" style="background: var(--bg-white); padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; text-align: center;">
+          <h3 style="color: var(--accent-color); margin-bottom: 0.5rem;">Project Price</h3>
+          <p style="color: #27ae60; font-size: 1.5rem; font-weight: bold; margin: 0;">₹38 Lakhs</p>
+        </div>
+        <div class="get-in-touch-section">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Get in Touch</h3>
+          <p style="color: var(--text-dark); margin-bottom: 1.5rem;">Contact us for more details</p>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <a href="tel:8788942574" class="btn btn-accent" style="background: #ffd700; color: black; text-align: center; padding: 1rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center;">📞 Call Now for Site Visit</a>
+            <a href="https://wa.me/918788942574" class="btn btn-success" target="_blank" rel="noopener" style="background: #25d366; color: white; text-align: center; padding: 1rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center;">💬 WhatsApp for Details</a>
+          </div>
+        </div>
+      `,
+      price: '₹38 Lakhs'
+    },
+    'rajat-elite': {
+      title: 'Rajat Elite - Luxury Apartments',
+      details: `
+        <div class="project-image-gallery">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Project Gallery</h3>
+          <div class="modal-image-slider" style="position: relative; margin-bottom: 2rem;">
+            <div class="modal-slider-container" data-project="rajat-elite" style="display: flex; width: 100%; height: 900px; overflow: hidden; border-radius: 12px;">
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 80px; display: flex; align-items: center; justify-content: center; background: var(--bg-light);">
+                <img src="rajatelite1.jpeg" alt="Rajat Elite - Exterior view 1" style="max-width: 65%; max-height: 65%; width: auto; height: auto; object-fit: contain; cursor: pointer; border-radius: 8px;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 40px; display: flex; align-items: center; justify-content: center; background: var(--bg-light);">
+                <img src="rajatelite2.jpeg" alt="Rajat Elite - Exterior view 2" style="max-width: 90%; max-height: 90%; width: auto; height: auto; object-fit: contain; cursor: pointer; border-radius: 8px;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 40px; display: flex; align-items: center; justify-content: center; background: var(--bg-light);">
+                <img src="rajatelite3.jpeg" alt="Rajat Elite - Exterior view 3" style="max-width: 90%; max-height: 90%; width: auto; height: auto; object-fit: contain; cursor: pointer; border-radius: 8px;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 40px; display: flex; align-items: center; justify-content: center; background: var(--bg-light);">
+                <img src="rajatelite4.jpeg" alt="Rajat Elite - Exterior view 4" style="max-width: 90%; max-height: 90%; width: auto; height: auto; object-fit: contain; cursor: pointer; border-radius: 8px;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 40px; display: flex; align-items: center; justify-content: center; background: var(--bg-light);">
+                <img src="rajatelite5.jpeg" alt="Rajat Elite - Exterior view 5" style="max-width: 90%; max-height: 90%; width: auto; height: auto; object-fit: contain; cursor: pointer; border-radius: 8px;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 40px; display: flex; align-items: center; justify-content: center; background: var(--bg-light);">
+                <img src="rajatelite6.jpeg" alt="Rajat Elite - Exterior view 6" style="max-width: 90%; max-height: 90%; width: auto; height: auto; object-fit: contain; cursor: pointer; border-radius: 8px;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 40px; display: flex; align-items: center; justify-content: center; background: var(--bg-light);">
+                <img src="rajatelite7.jpeg" alt="Rajat Elite - Exterior view 7" style="max-width: 90%; max-height: 90%; width: auto; height: auto; object-fit: contain; cursor: pointer; border-radius: 8px;" onclick="window.openImageModal(this.src)">
+              </div>
+            </div>
+            <button class="modal-slider-arrow prev" data-project="rajat-elite" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; z-index: 10;">‹</button>
+            <button class="modal-slider-arrow next" data-project="rajat-elite" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; z-index: 10;">›</button>
+            <div class="modal-slider-nav" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
+              <span class="modal-slider-dot active" data-slide="0" data-project="rajat-elite" style="width: 12px; height: 12px; background: var(--accent-color); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="1" data-project="rajat-elite" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="2" data-project="rajat-elite" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="3" data-project="rajat-elite" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="4" data-project="rajat-elite" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="5" data-project="rajat-elite" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="6" data-project="rajat-elite" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+            </div>
+          </div>
+        </div>
+        <div class="project-description">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Project Details</h3>
+          <p style="color: var(--text-dark); margin-bottom: 1rem;">Rajat Elite – 3 BHK Independent Luxury Apartments Presented by: SHARDA AGENCIES – Builders & Developers</p>
+          <p style="color: var(--text-dark); margin-bottom: 1rem;">Discover Rajat Elite, a premium residential project offering 3 BHK independent, spacious, and luxurious apartments designed for comfort, style, and modern living.</p>
+          <div style="background: var(--bg-white); padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+            <h4 style="color: var(--accent-color); margin-bottom: 0.5rem;">Key Features:</h4>
+            <ul style="color: var(--text-dark); margin: 0; padding-left: 1.5rem;">
+              <li>NIT/NMRDA sanctioned layout</li>
+              <li>RERA Approved</li>
+              <li>Premium location with excellent connectivity</li>
+              <li>Modern amenities and facilities</li>
+              <li>Investment opportunity</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-price-section" style="background: var(--bg-white); padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; text-align: center;">
+          <h3 style="color: var(--accent-color); margin-bottom: 0.5rem;">Project Price</h3>
+          <p style="color: #27ae60; font-size: 1.5rem; font-weight: bold; margin: 0;">₹64 Lakhs</p>
+        </div>
+        <div class="get-in-touch-section">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Get in Touch</h3>
+          <p style="color: var(--text-dark); margin-bottom: 1.5rem;">Contact us for more details</p>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <a href="tel:8788942574" class="btn btn-accent" style="background: #ffd700; color: black; text-align: center; padding: 1rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center;">📞 Call Now for Site Visit</a>
+            <a href="https://wa.me/918788942574" class="btn btn-success" target="_blank" rel="noopener" style="background: #25d366; color: white; text-align: center; padding: 1rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center;">💬 WhatsApp for Details</a>
+          </div>
+        </div>
+      `,
+      price: '₹64 Lakhs'
+    },
+    '1-signature': {
+      title: 'Signature - Highway Touch Residential/Commercial - Ready to Move In',
+      details: `
+        <div class="project-image-gallery">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Project Gallery</h3>
+          <div class="modal-image-slider" style="position: relative; margin-bottom: 2rem;">
+            <div class="modal-slider-container" data-project="1-signature" style="display: flex; width: 100%; height: 500px; overflow: hidden; border-radius: 12px;">
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center; background: var(--bg-light);">
+                <iframe
+                  src="https://www.youtube.com/embed/8fLk4BO939o?autoplay=1&mute=1&controls=0&loop=1&playlist=8fLk4BO939o&modestbranding=1&showinfo=0&rel=0"
+                  frameborder="0"
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen
+                  title="Signature Project Video 1"
+                  style="width: 100%; height: 100%; border-radius: 8px;">
+                </iframe>
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center; background: var(--bg-light);">
+                <iframe
+                  src="https://www.youtube.com/embed/RBheprSHH5w?autoplay=1&mute=1&controls=0&loop=1&playlist=RBheprSHH5w&modestbranding=1&showinfo=0&rel=0"
+                  frameborder="0"
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen
+                  title="Signature Project Video 2"
+                  style="width: 100%; height: 100%; border-radius: 8px;">
+                </iframe>
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center; background: var(--bg-light);">
+                <img src="1-signature-2.jpeg" alt="Signature - Exterior facade" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+            </div>
+            <button class="modal-slider-arrow prev" data-project="1-signature" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; z-index: 10;">‹</button>
+            <button class="modal-slider-arrow next" data-project="1-signature" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; z-index: 10;">›</button>
+            <div class="modal-slider-nav" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
+              <span class="modal-slider-dot active" data-slide="0" data-project="1-signature" style="width: 12px; height: 12px; background: var(--accent-color); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="1" data-project="1-signature" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="2" data-project="1-signature" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+            </div>
+          </div>
+        </div>
+        <div class="project-description">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Project Details</h3>
+          <p style="color: var(--text-dark); margin-bottom: 1rem;">Rajat Signature 3BHK highway-touch residential/Commercial apartment at Dabha Ring Road.</p>
+          <p style="color: var(--text-dark); margin-bottom: 1rem;">For families, professionals, and smart investors at Prime location - best price - Modern Elegant elevation - thoughtful layouts - quality construction - unmatched connectivity.</p>
+          <div style="background: var(--bg-white); padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+            <h4 style="color: var(--accent-color); margin-bottom: 0.5rem;">Key Features:</h4>
+            <ul style="color: var(--text-dark); margin: 0; padding-left: 1.5rem;">
+              <li>NIT/NMRDA sanctioned layout</li>
+              <li>RERA Approved</li>
+              <li>Highway touch location</li>
+              <li>Ready to move in</li>
+              <li>Premium finishes and amenities</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-price-section" style="background: var(--bg-white); padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; text-align: center;">
+          <h3 style="color: var(--accent-color); margin-bottom: 0.5rem;">Project Price</h3>
+          <p style="color: #27ae60; font-size: 1.5rem; font-weight: bold; margin: 0;">₹90 Lakhs</p>
+        </div>
+        <div class="get-in-touch-section">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Get in Touch</h3>
+          <p style="color: var(--text-dark); margin-bottom: 1.5rem;">Contact us for more details</p>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <a href="tel:8788942574" class="btn btn-accent" style="background: #ffd700; color: black; text-align: center; padding: 1rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center;">📞 Call Now for Site Visit</a>
+            <a href="https://wa.me/918788942574" class="btn btn-success" target="_blank" rel="noopener" style="background: #25d366; color: white; text-align: center; padding: 1rem; border-radius: 8px; text-decoration: none; display: flex: align-items: center; justify-content: center;">💬 WhatsApp for Details</a>
+          </div>
+        </div>
+      `,
+      price: '₹90 Lakhs'
+    },
+    'past-projects': {
+      title: 'Our Past Projects Portfolio',
+      details: `
+        <div class="project-image-gallery">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Portfolio Gallery</h3>
+          <div class="modal-image-slider" style="position: relative; margin-bottom: 2rem;">
+            <div class="modal-slider-container" data-project="past-projects" style="display: flex; width: 100%; height: 500px; overflow: hidden; border-radius: 12px;">
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="image12.png" alt="Premium Apartments - Exterior view" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="Picture3.jpg" alt="Premium Apartments - Exterior view" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="Picture4.png" alt="Premium Apartments - Exterior view" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="Picture7.png" alt="Premium Apartments - Exterior view" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="Picture8.png" alt="Premium Apartments - Exterior view" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="Picture9.png" alt="Premium Apartments - Exterior view" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="Picture10.png" alt="Premium Apartments - Exterior view" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+              <div class="modal-slide" style="min-width: 100%; height: 100%; position: relative; padding: 20px; display: flex; align-items: center; justify-content: center;">
+                <img src="Picture11.jpg" alt="Premium Apartments - Exterior view" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: var(--bg-light); cursor: pointer;" onclick="window.openImageModal(this.src)">
+              </div>
+            </div>
+            <button class="modal-slider-arrow prev" data-project="past-projects" style="position: absolute; top: 50%; left: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; z-index: 10;">‹</button>
+            <button class="modal-slider-arrow next" data-project="past-projects" style="position: absolute; top: 50%; right: 10px; transform: translateY(-50%); background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; cursor: pointer; z-index: 10;">›</button>
+            <div class="modal-slider-nav" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
+              <span class="modal-slider-dot active" data-slide="0" data-project="past-projects" style="width: 12px; height: 12px; background: var(--accent-color); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="1" data-project="past-projects" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="2" data-project="past-projects" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="3" data-project="past-projects" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="4" data-project="past-projects" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="5" data-project="past-projects" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="6" data-project="past-projects" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+              <span class="modal-slider-dot" data-slide="7" data-project="past-projects" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer;"></span>
+            </div>
+          </div>
+        </div>
+        <div class="project-description">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Portfolio Overview</h3>
+          <p style="color: var(--text-dark); margin-bottom: 1rem;">Explore our impressive portfolio of completed projects showcasing our expertise in residential and commercial construction.</p>
+          <p style="color: var(--text-dark); margin-bottom: 1rem;">Each project reflects our commitment to quality, innovation, and client satisfaction. Our portfolio includes various types of construction projects across different locations in Nagpur.</p>
+          <div style="background: var(--bg-white); padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+            <h4 style="color: var(--accent-color); margin-bottom: 0.5rem;">Portfolio Highlights:</h4>
+            <ul style="color: var(--text-dark); margin: 0; padding-left: 1.5rem;">
+              <li>Residential complexes and apartments</li>
+              <li>Commercial buildings and offices</li>
+              <li>Mixed-use developments</li>
+              <li>Infrastructure projects</li>
+              <li>Renovation and restoration</li>
+            </ul>
+          </div>
+        </div>
+        <div class="get-in-touch-section">
+          <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Get in Touch</h3>
+          <p style="color: var(--text-dark); margin-bottom: 1.5rem;">Contact us for more details</p>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <a href="tel:8788942574" class="btn btn-accent" style="background: #ffd700; color: black; text-align: center; padding: 1rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center;">📞 Call Now for Site Visit</a>
+            <a href="https://wa.me/918788942574" class="btn btn-success" target="_blank" rel="noopener" style="background: #25d366; color: white; text-align: center; padding: 1rem; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center;">💬 WhatsApp for Details</a>
+          </div>
+        </div>
+      `,
+      price: 'Portfolio Value: 500+ Crores'
+    }
+  };
+
+  // View Details button click handler
+  document.querySelectorAll('.view-details-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const projectId = this.getAttribute('data-project');
+      const projectData = projectDetails[projectId];
+      
+      if (projectData) {
+        document.getElementById('projectDetailsContent').innerHTML = `
+          <h2 style="color: var(--accent-color); margin-bottom: 1rem;">${projectData.title}</h2>
+          ${projectData.details}
+        `;
+        document.getElementById('projectDetailsModal').style.display = 'flex';
+        
+        // Initialize the modal slider after content is loaded
+        setTimeout(() => {
+          console.log('Attempting to initialize slider for:', projectId);
+          initModalSlider(projectId);
+        }, 200);
+      }
+    });
+  });
+
+  // Close modal function
+  function closeDetailsModal() {
+    document.getElementById('projectDetailsModal').style.display = 'none';
+  }
+
+  // Close modal on outside click
+  document.getElementById('projectDetailsModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeDetailsModal();
+    }
+  });
+
+  // Add openImageModal function to window
+  window.openImageModal = function(src) {
+    document.getElementById('modalImg').src = src;
+    document.getElementById('imageModal').style.display = 'flex';
+  };
+
+  // Modal Image Slider functionality - Simplified and Fixed
+  function initModalSlider(projectId) {
+    console.log('Initializing modal slider for:', projectId);
+    
+    // Find elements within the modal content
+    const modalContent = document.getElementById('projectDetailsContent');
+    const sliderContainer = modalContent.querySelector(`.modal-slider-container[data-project="${projectId}"]`);
+    const slides = modalContent.querySelectorAll(`.modal-slide`);
+    const prevBtn = modalContent.querySelector(`.modal-slider-arrow.prev[data-project="${projectId}"]`);
+    const nextBtn = modalContent.querySelector(`.modal-slider-arrow.next[data-project="${projectId}"]`);
+    const dots = modalContent.querySelectorAll(`.modal-slider-dot[data-project="${projectId}"]`);
+    
+    console.log('Found elements:', { 
+      sliderContainer: !!sliderContainer, 
+      slides: slides.length, 
+      prevBtn: !!prevBtn, 
+      nextBtn: !!nextBtn, 
+      dots: dots.length 
+    });
+    
+    if (!sliderContainer || slides.length === 0) {
+      console.log('Slider elements not found');
+      return;
+    }
+    
+    let currentSlide = 0;
+    
+    // Simple slide show/hide function
+    function showSlide(slideIndex) {
+      slides.forEach((slide, index) => {
+        if (slide) {
+          slide.style.display = index === slideIndex ? 'flex' : 'none';
+        }
+      });
+      
+      // Update dots
+      dots.forEach((dot, index) => {
+        if (dot && dot.classList) {
+          dot.classList.toggle('active', index === slideIndex);
+        }
+      });
+      
+      currentSlide = slideIndex;
+      console.log('Showing slide:', slideIndex);
+    }
+    
+    function nextSlide() {
+      const nextIndex = (currentSlide + 1) % slides.length;
+      showSlide(nextIndex);
+    }
+    
+    function prevSlide() {
+      const prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(prevIndex);
+    }
+    
+    // Event listeners for buttons
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        prevSlide();
+      });
+      console.log('Prev button event listener added');
+    }
+    
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        nextSlide();
+      });
+      console.log('Next button event listener added');
+    }
+    
+    // Dot navigation
+    dots.forEach((dot, index) => {
+      if (dot) {
+        dot.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          showSlide(index);
+        });
+      }
+    });
+    
+    // Initialize - show first slide
+    showSlide(0);
+    console.log('Modal slider initialized successfully for:', projectId);
+  }
+
+  // Image modal logic
+  document.querySelectorAll('.project-slide img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('modalImg').src = this.src;
+      document.getElementById('imageModal').style.display = 'flex';
+    });
+  });
+  document.getElementById('closeModal').onclick = function() {
+    document.getElementById('imageModal').style.display = 'none';
+    document.getElementById('modalImg').src = '';
+  };
+  // Optional: close modal on background click
+  document.getElementById('imageModal').onclick = function(e) {
+    if (e.target === this) this.style.display = 'none';
+    document.getElementById('modalImg').src = '';
+  };
+</script>
+</body>
+</html>

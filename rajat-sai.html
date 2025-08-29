@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajat Sai - 2/4/5 BHK Dual Terrace Flats | Sharda Agency</title>
+    <meta name="description" content="Discover Rajat Sai, luxurious dual terrace flats in Dabha Rd, Vayusena Nagar, Nagpur. 2/4/5 BHK apartments with modern amenities and solar powered common areas.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .project-details {
+            padding: 3rem 0;
+        }
+        
+        .project-info {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .project-info h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .project-info p {
+            color: #555;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .location-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .location-section h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .brochure-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .brochure-section h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .brochure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .brochure-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .brochure-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .brochure-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: background 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #218838;
+        }
+        
+        .contact-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .brochure-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Rajat Sai</h1>
+            <p>2/4/5 BHK Dual Terrace Flats</p>
+            <a href="index.html" class="back-btn">← Back to Home</a>
+        </div>
+    </header>
+
+    <main class="project-details">
+        <div class="container">
+            <div class="project-info">
+                <h2>Project Overview</h2>
+                <p><strong>Rajat signature 3BHK highway-touch residential/Commercial apartment at Dabha Ring Road.</strong></p>
+                <p>Perfect for families, professionals, and smart investors at Prime location - best price - Modern Elegant elevation - thoughtful layouts - quality construction - unmatched connectivity.</p>
+                <p>Our project features:</p>
+                <ul style="margin-left: 2rem; margin-top: 1rem;">
+                    <li>2/4/5 BHK luxurious dual terrace flats</li>
+                    <li>Covered area: 900-2000 sq. ft.</li>
+                    <li>Under construction with modern amenities</li>
+                    <li>Ventilated and centrally located</li>
+                    <li>Multi terrace and car parking</li>
+                    <li>Accessible to market and beside ring road</li>
+                    <li>Solar powered common area</li>
+                </ul>
+            </div>
+
+            <div class="location-section">
+                <h3>Project Location</h3>
+                <p><strong>Address:</strong> <a href="https://maps.app.goo.gl/Z4fZuPVSxxnJA5fm9" target="_blank" style="color: #007bff; text-decoration: none;">View on Google Maps</a></p>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.3378230651037!2d75.767288!3d26.893205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db3be11b6d5c9%3A0x2ac38bf9e4ede0ee!2sSharda%20Agency!5e0!3m2!1sen!2sin!4v1725264005000!5m2!1sen!2sin"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Rajat Sai Project Location"
+                    ></iframe>
+                </div>
+            </div>
+
+            <div class="brochure-section">
+                <h3>Project Brochure & Images</h3>
+                <p>Download high-quality images and project details for Rajat Sai</p>
+                <div class="brochure-grid">
+                    <div class="brochure-item">
+                        <img src="rajat-sai1.jpeg" alt="Rajat Sai - Exterior View">
+                        <h4>Exterior View</h4>
+                        <a href="rajat-sai1.jpeg" download class="download-btn">Download Image</a>
+                    </div>
+                    <div class="brochure-item">
+                        <img src="rajat-sai2.jpeg" alt="Rajat Sai - Interior View">
+                        <h4>Interior View</h4>
+                        <a href="rajat-sai2.jpeg" download class="download-btn">Download Image</a>
+                    </div>
+                    <div class="brochure-item">
+                        <img src="rajat-sai3.jpeg" alt="Rajat Sai - Amenities">
+                        <h4>Amenities</h4>
+                        <a href="rajat-sai3.jpeg" download class="download-btn">Download Image</a>
+                    </div>
+                    <div class="brochure-item">
+                        <img src="rajat-sai4.jpeg" alt="Rajat Sai - Terrace View">
+                        <h4>Terrace View</h4>
+                        <a href="rajat-sai4.jpeg" download class="download-btn">Download Image</a>
+                    </div>
+                    <div class="brochure-item">
+                        <img src="rajat-sai5.jpeg" alt="Rajat Sai - Parking Area">
+                        <h4>Parking Area</h4>
+                        <a href="rajat-sai5.jpeg" download class="download-btn">Download Image</a>
+                    </div>
+                    <div class="brochure-item">
+                        <img src="rajat-sai6.jpeg" alt="Rajat Sai - Common Area">
+                        <h4>Common Area</h4>
+                        <a href="rajat-sai6.jpeg" download class="download-btn">Download Image</a>
+                    </div>
+                    <div class="brochure-item">
+                        <img src="rajat-sai7.jpeg" alt="Rajat Sai - Solar Powered Area">
+                        <h4>Solar Powered Area</h4>
+                        <a href="rajat-sai7.jpeg" download class="download-btn">Download Image</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-section">
+                <h3>Interested in Rajat Sai?</h3>
+                <p>Get in touch with our experts for more details, site visits, and pricing information.</p>
+                <div class="contact-buttons">
+                    <a href="tel:8788942574" class="btn btn-primary">
+                        📞 Call Now
+                    </a>
+                    <a href="https://wa.me/918788942574" class="btn btn-success" target="_blank" rel="noopener">
+                        💬 WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html> 
